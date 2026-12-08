@@ -12,6 +12,7 @@ import Register from "./pages/Register/Register";
 import NotFound from "./pages/NotFound/NotFound";
 
 // Lazy load heavy components for code splitting
+const Profile = lazy(() => import("./pages/Profile/Profile"));
 const CoursePlayer = lazy(() => import("./pages/CoursePlayer/CoursePlayer"));
 const StudentDashboard = lazy(() => import("./pages/student/StudentDashboard"));
 const AdminDashboard = lazy(() => import("./pages/admin/components/AdminDashboard"));
@@ -44,6 +45,18 @@ export default function App() {
           <Route path="/courses/:id" element={<CourseDetails />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+
+          {/* profile (protected) */}
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Profile />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
 
           {/* student dashboard (protected) */}
           <Route
