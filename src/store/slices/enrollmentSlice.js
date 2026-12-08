@@ -81,8 +81,15 @@ const enrollmentSlice = createSlice({
             })
             .addCase(fetchMyEnrollments.fulfilled, (state, action) => {
                 state.loading = false;
-                // Code-6 bug: action.payload is the array, but trying to access .data makes it undefined
-                state.enrollments = action.payload.data;
+                if (Array.isArray(action.payload)) {
+                    state.enrollments = action.payload;
+                } else if (Array.isArray(action.payload?.data)) {
+                    state.enrollments = action.payload.data;
+                } else if (Array.isArray(action.payload?.enrollments)) {
+                    state.enrollments = action.payload.enrollments;
+                } else {
+                    state.enrollments = [];
+                }
             })
             .addCase(fetchMyEnrollments.rejected, (state, action) => {
                 state.loading = false;

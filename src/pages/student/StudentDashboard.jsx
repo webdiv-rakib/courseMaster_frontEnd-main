@@ -258,7 +258,21 @@ export default function StudentDashboard() {
                                             </div>
                                             <div className="text-right">
                                                 <p className="text-2xl sm:text-3xl font-bold text-primary">
-                                                    {Math.round((enrollment.progress?.completedLessons?.length / (stats?.courseData?.syllabus?.reduce((acc, m) => acc + (m.lessons?.length || 0), 0))) * 100)}%
+                                                    {(() => {
+                                                        const completedCount = enrollment.progress?.completedLessons?.length || 0;
+                                                        const totalLessons =
+                                                            stats?.courseData?.syllabus?.reduce(
+                                                                (acc, m) => acc + (m.lessons?.length || 0),
+                                                                0
+                                                            ) || 0;
+
+                                                        const computedPercent =
+                                                            totalLessons > 0
+                                                                ? Math.min(100, Math.round((completedCount / totalLessons) * 100))
+                                                                : enrollment.progress?.percent ?? 0;
+
+                                                        return `${computedPercent}%`;
+                                                    })()}
                                                 </p>
                                             </div>
                                         </div>
