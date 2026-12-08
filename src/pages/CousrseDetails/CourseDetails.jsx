@@ -53,9 +53,11 @@ export default function CourseDetails() {
 
         if (cannotEnroll) return;
 
-        // Note: Since batches don't have _id in the model, we pass null
-        // The backend can be updated later to handle batch references properly
-        dispatch(enrollCourseAsync({ courseId: id, batchId: selectedBatchId !== null ? selectedBatchId.toString() : null }));
+        const selectedBatch =
+            selectedBatchId !== null ? course.batches?.[selectedBatchId] : null;
+        const validBatchId = selectedBatch?._id || null;
+
+        dispatch(enrollCourseAsync({ courseId: id, batchId: validBatchId }));
     };
 
     useEffect(() => {
@@ -287,7 +289,7 @@ export default function CourseDetails() {
                                 );
                             })}
                         </div>
-                        {selectedBatchId && (
+                        {selectedBatchId !== null && (
                             <div className="mt-3 text-sm text-primary">
                                 ✓ Batch selected for enrollment
                             </div>
