@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { getToken, clearToken } from "../../utils/auth";
-import { getMe } from "../../services/auth.api";
+import { getMe, logoutUser } from "../../services/auth.api";
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -15,11 +15,18 @@ export default function Navbar() {
             ? "text-primary font-semibold"
             : "text-base-content/80 hover:text-primary";
 
-    const handleLogout = () => {
-        clearToken();
-        setMe(null);
-        navigate("/");
-        window.location.reload();
+    const handleLogout = async () => {
+        try {
+            await logoutUser();
+        } catch {
+            // Ignore error and still clear client state
+        } finally {
+            clearToken();
+            localStorage.removeItem("dev_bypass");
+            setMe(null);
+            navigate("/");
+            window.location.reload();
+        }
     };
 
     useEffect(() => {
